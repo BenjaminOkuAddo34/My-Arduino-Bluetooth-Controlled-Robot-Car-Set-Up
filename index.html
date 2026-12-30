@@ -85,6 +85,7 @@ void loop(){
      alt="RC car moving forward and backward"
      style="width: 50%; height: 50%;">
 <video src="media/demo3.mp4" controls muted playsinline loop></video>
+<h2>The Sensor Test</h2>
 <video src="media/demo4.mp4" controls muted playsinline loop></video>
 <section><h2>Parts</h2><ul>
 <li>Arduino Uno R3: runs the code</li>
@@ -176,7 +177,8 @@ const label=(text,w,x,y,z)=>{const cv=document.createElement('canvas');cv.width=
 const m=new T.Mesh(new T.PlaneGeometry(w,w/4),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);car.add(m)};
 label('ARDUINO UNO',1,-.9,.45,-.08);label('L298N',.55,.6,.47,.22);
 for(const x of[-2.2,-.5,1.3,2.35])for(const z of[-1.1,1.1]){const m=sm(new T.CylinderGeometry(.065,.065,.05,12),0xc9d0d4,x,.17,z,1,car);m.castShadow=false}
-const pick=id=>{const q=P[id];document.getElementById('info').innerHTML=`<strong>${q.name}</strong><br>${q.use}<br><em>Connects:</em> ${q.con}`;
+const pick=id=>{const q=P[id];document.getElementById('info').innerHTML=`<strong>${q.name}</strong><br>${q.use}<br><em>Connects:</em> ${q.con}`;const F={drv:['L298.jpg'],uno:['uno.jpg'],mot:['gears motor.jpg'],bt:['hc05.jpg'],irl:['ir sensors.jpg'],irr:['ir sensors.jpg'],us:['ultrasonic sensor.jpg'],bat:['battery1.jpg','battery2.jpg']};
+F[id].forEach(f=>{const im=new Image();im.alt=q.name;im.style.cssText='max-height:14rem;margin:.6rem 0';im.onerror=()=>im.replaceWith('Photo not found: media/parts/'+f);im.src='media/parts/'+encodeURIComponent(f);document.getElementById('info').append(im)});
 Object.entries(P).forEach(([k,v])=>v.m.forEach(m=>m.material.emissive.setHex(k===id?0x886600:0)));
 W.forEach(w=>{const on=w.a===id||w.b===id;w.m.material.emissive.setHex(on?w.base:0);w.m.material.transparent=!on;w.m.material.opacity=on?1:.2;w.m.material.needsUpdate=true})};
 Object.entries(P).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=v.name;b.onclick=()=>pick(k);document.getElementById('parts').append(b)});
